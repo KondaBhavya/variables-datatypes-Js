@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Fundamentals: Variables & Data Types</title>
+    <style>
+        /* CSS Styles */
+        :root {
+            --primary: #f7df1e; /* JS Yellow */
+            --dark: #222;
+            --light-bg: #f4f4f9;
+            --text: #333;
+            --accent: #007acc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            background-color: var(--light-bg);
+            color: var(--text);
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 250px;
+            background: var(--dark);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding: 20px;
+        }
+
+        nav h2 { color: var(--primary); font-size: 1.2rem; }
+
+        nav ul { list-style: none; padding: 0; }
+
+        nav ul li { margin-bottom: 15px; }
+
+        nav ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--primary); }
+
+        /* Main Content Area */
+        main {
+            margin-left: 290px;
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        header {
+            border-bottom: 4px solid var(--primary);
+            margin-bottom: 40px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        h1, h2 { color: var(--dark); }
+
+        /* Code Block Styling */
+        code {
+            background: #eef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #d73a49;
+        }
+
+        .code-banner {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 6px;
+            display: block;
+            margin: 15px 0;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table, th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+
+        th { background-color: var(--primary); color: var(--dark); }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>JS Learning Path</h2>
+        <ul>
+            <li><a href="#variables">1. Variables</a></li>
+            <li><a href="#naming">2. Naming Rules</a></li>
+            <li><a href="#datatypes">3. Data Types</a></li>
+            <li><a href="#conversion">4. Type Conversion</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1>JavaScript Fundamentals</h1>
+            <p>Mastering Variables, Scopes, and Data Architecture.</p>
+        </header>
+
+        <section id="variables">
+            <h2>1. Variables: The Data Containers</h2>
+            <p>A variable is a symbolic name for (or reference to) information. It acts like a <strong>container</strong> where we keep values to reuse them later.</p>
+            
+            <h3>Declaration Types</h3>
+            <table>
+                <tr>
+                    <th>Keyword</th>
+                    <th>Description</th>
+                    <th>Scope</th>
+                </tr>
+                <tr>
+                    <td><code>const</code></td>
+                    <td>Cannot be reassigned. Use for fixed values.</td>
+                    <td>Block Scope</td>
+                </tr>
+                <tr>
+                    <td><code>let</code></td>
+                    <td>Can be reassigned. Use for counters or logic.</td>
+                    <td>Block Scope</td>
+                </tr>
+                <tr>
+                    <td><code>var</code></td>
+                    <td>Old way of declaring. Avoid in modern JS.</td>
+                    <td>Function Scope</td>
+                </tr>
+            </table>
+
+            <h3>Scope & Reassignment</h3>
+            <p><strong>Scope</strong> determines where your variable is accessible. <strong>Reassignment</strong> allows you to update the data inside the container.</p>
+            <div class="code-banner">
+let score = 10;
+score = 15; // Reassignment allowed
+
+const pi = 3.14;
+pi = 4; // Error! Const cannot change.</div>
+        </section>
+
+        <section id="naming">
+            <h2>2. Rules for Naming Variables</h2>
+            <ul>
+                <li><strong>Case Sensitive:</strong> <code>user</code> and <code>User</code> are different.</li>
+                <li><strong>Start Rules:</strong> Must start with a letter, <code>_</code>, or <code>$</code>. Cannot start with a number.</li>
+                <li><strong>No Reserved Words:</strong> You cannot use <code>if</code>, <code>class</code>, or <code>return</code> as names.</li>
+                <li><strong>Camel Case:</strong> It's best practice to name variables like this: <code>myFirstName</code>.</li>
+            </ul>
+        </section>
+
+        <section id="datatypes">
+            <h2>3. Data Types</h2>
+            <p>Data types define what kind of data a variable is storing.</p>
+
+            <h3>Primitive Types (Immutable)</h3>
+            <ul>
+                <li><strong>Number:</strong> Integers and floats (e.g., <code>5</code>, <code>3.14</code>).</li>
+                <li><strong>String:</strong> Text data (e.g., <code>"Hello"</code>).</li>
+                <li><strong>Boolean:</strong> Logical <code>true</code> or <code>false</code>.</li>
+                <li><strong>Undefined:</strong> Declared but not yet assigned.</li>
+                <li><strong>Null:</strong> Explicitly empty or non-existent.</li>
+            </ul>
+
+            <h3>Non-Primitive Types (Reference)</h3>
+            <p>These are more complex and can store multiple values.</p>
+            <ul>
+                <li><strong>Objects:</strong> Collections of properties <code>{ name: "Gemini", age: 1 }</code>.</li>
+                <li><strong>Arrays:</strong> Lists of data <code>[1, 2, 3]</code>.</li>
+            </ul>
+        </section>
+
+        <section id="conversion">
+            <h2>4. Type Checking & Conversion</h2>
+            <p>How to identify or change the nature of your data.</p>
+            
+            <h3>Type Checking</h3>
+            <p>Use <code>typeof</code> to see what's inside a variable:</p>
+            <div class="code-banner">console.log(typeof "JS"); // Output: "string"</div>
+
+            <h3>Conversion</h3>
+            <p>Converting a value from one type to another:</p>
+            <ul>
+                <li><strong>String to Number:</strong> <code>Number("42")</code></li>
+                <li><strong>Number to String:</strong> <code>String(42)</code></li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+</html>
